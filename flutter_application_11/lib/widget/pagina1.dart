@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_application_11/widget/pagina2.dart';
 
 class pagina1 extends StatefulWidget {
   const pagina1({super.key});
@@ -10,87 +12,47 @@ class pagina1 extends StatefulWidget {
 }
 
 class Clase extends State<pagina1> {
-  final _llave = GlobalKey<FormState>();
-  final TextEditingController nombre = TextEditingController();
-  final TextEditingController paterno = TextEditingController();
-  final TextEditingController materno = TextEditingController();
+  final nombre = TextEditingController();
+  final paterno = TextEditingController();
+  final materno = TextEditingController();
   void validar() {
-    if (_llave.currentState?.validate() ?? false) {
-      String n = nombre.text;
-      String p = paterno.text;
-      String m = materno.text;
-      print(n);
+    String n = nombre.text;
+    String p = paterno.text;
+    String m = materno.text;
+    final String datos = nombre.text + " " + paterno.text + " " + materno.text;
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => pagina2(Datos2: datos)),
+    );
+    if (n.isNotEmpty && p.isNotEmpty && m.isNotEmpty) {
+      print(datos);
     } else {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Datos Incorrectos')));
+      ).showSnackBar(SnackBar(content: Text('Error datos mal')));
     }
   }
 
-  @override
-  void initState() {
-    super.initState();
-     = "nombre,paterno,materno ${widget.nombre}";
-  }
-
-  String? _validarnombre(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Escribe un nombre';
-    }
-    final exp = RegExp(r'^[a-zA-Z\s]+$'); // validacion de letras
-    if (!exp.hasMatch(value)) {
-      return 'solo la inicial con mayuscula y las demas en minusculas';
-    }
-    return null;
-  }
-
-  String? _validarpaterno(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Escribe un nombre';
-    }
-    final exp = RegExp(r'^[a-zA-Z\s]+$'); // validacion de letras
-    if (!exp.hasMatch(value)) {
-      return 'solo la inicial con mayuscula y las demas en minusculas';
-    }
-    return null;
-  }
-
-  String? _validarmaterno(String? value) {
-    if (value == null || value.isEmpty) {
-      return 'Escribe un nombre';
-    }
-    final exp = RegExp(r'^[a-zA-Z\s]+$'); // validacion de letras
-    if (!exp.hasMatch(value)) {
-      return 'solo la inicial con mayuscula y las demas en minusculas';
-    }
-    return null;
-  }
-
- 
-
-  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('EXAMEN PARCIAL 2'),
-        backgroundColor: const Color.fromARGB(255, 207, 133, 177),
+        title: Text('EXAMEN 2'),
+        backgroundColor: Colors.purpleAccent,
       ),
       body: Padding(
         padding: const EdgeInsets.all(18.0),
         child: Column(
           children: [
-            Expanded(child: Text(cad, style: TextStyle(fontSize: 24))),
             Expanded(
               flex: 4,
               child: Form(
-                key: _llave, // para poder cambiarlos a textformfield
                 child: Column(
                   children: [
                     TextFormField(
                       controller: nombre,
                       decoration: const InputDecoration(
-                        labelText: 'Nombre',
+                        labelText: 'Escribe un Nombre',
                         border: OutlineInputBorder(),
                       ),
                       validator: _validarnombre,
@@ -98,7 +60,7 @@ class Clase extends State<pagina1> {
                     TextFormField(
                       controller: paterno,
                       decoration: const InputDecoration(
-                        labelText: 'Apellido paterno',
+                        labelText: 'Escribe un Apellido',
                         border: OutlineInputBorder(),
                       ),
                       validator: _validarpaterno,
@@ -106,7 +68,7 @@ class Clase extends State<pagina1> {
                     TextFormField(
                       controller: materno,
                       decoration: const InputDecoration(
-                        labelText: 'Telefono',
+                        labelText: 'Escribe un Apellido',
                         border: OutlineInputBorder(),
                       ),
                       validator: _validarmaterno,
@@ -133,4 +95,37 @@ class Clase extends State<pagina1> {
       ),
     );
   }
+}
+
+String? _validarnombre(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Escribe un nombre';
+  }
+  final exp = RegExp(r'^[a-zA-Z]+$'); // validacion de letras
+  if (!exp.hasMatch(value)) {
+    return 'Ingresa solo letras';
+  }
+  return null;
+}
+
+String? _validarpaterno(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Escribe un apellido paterno';
+  }
+  final exp = RegExp(r'^[a-zA-Z]+$'); // validacion de letras
+  if (!exp.hasMatch(value)) {
+    return 'Ingresa solo letras';
+  }
+  return null;
+}
+
+String? _validarmaterno(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Escribe un apellido materno';
+  }
+  final exp = RegExp(r'^[a-zA-Z]+$'); // validacion de letras
+  if (!exp.hasMatch(value)) {
+    return 'Ingresa solo letras';
+  }
+  return null;
 }
